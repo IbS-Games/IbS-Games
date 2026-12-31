@@ -59,7 +59,8 @@ td{color:#111}td.tm{text-align:left}td .esc{width:22px;height:22px;margin-right:
 </style></head><body>
 <main id="lobby"><h1>IbS games</h1>
 <button onclick="openClassic()">4-2-4<small>Monte o time no dado e passe de 424 gols</small></button>
-<button class="d" onclick="intro()">Modo carreira<small>Crie seu jogador e tente virar lenda</small></button>
+<button class="d" onclick="entraCarreira()">Modo carreira<small>Crie seu jogador e tente virar lenda</small></button>
+<button onclick="hall()">🏛️ Hall da fama<small>Suas melhores carreiras</small></button>
 <button onclick="openEmba()">Embaixadinha na cidade<small>Não deixe a bola cair pelas ruas à noite</small></button>
 <button disabled>Salas com amigos<small>Em breve: entrar com código</small></button></main>
 <div id="classic" hidden><div><button onclick="home()">Voltar ao lobby</button></div></div>
@@ -70,6 +71,7 @@ td{color:#111}td.tm{text-align:left}td .esc{width:22px;height:22px;margin-right:
 <script src="imagens-1.js"></script>
 <script src="imagens-2.js"></script>
 <script src="imagens-3.js"></script>
+<script>if(!window.IMG||Object.keys(window.IMG).length<508){window.IMG=window.IMG||[];addEventListener('DOMContentLoaded',()=>{const p=document.createElement('p');p.textContent='Faltam os arquivos imagens-1.js, imagens-2.js ou imagens-3.js. Eles precisam estar na mesma pasta do index.html.';p.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;margin:0;padding:10px;background:#b3261e;color:#fff;font:700 13px system-ui;border-radius:8px';document.body.appendChild(p)})}</script>
 <script>
 const $=i=>document.getElementById(i),R=n=>Math.floor(Math.random()*n);
 function show(id){['lobby','classic','car','emba'].forEach(i=>$(i).hidden=i!=id);if($('barra')){const v=carreira&&id==='car';$('barra').hidden=!v;document.body.classList.toggle('com-barra',v)}scrollTo(0,0)}
@@ -166,7 +168,7 @@ Object.assign(LOGO, {"River Plate":IMG[388],"Club Atlético River Plate":IMG[388
 Object.assign(LOGO,{"4 de Julho":IMG[401],"América-RN":IMG[402],"Andraus":IMG[403],"Aparecidense":IMG[404],"Araguaína":IMG[405],"Athletic":IMG[406],"Atlético de Alagoinhas":IMG[407],"Azuriz":IMG[408],"Bahia de Feira":IMG[409],"Barcelona-BA":IMG[410],"Bataguassu":IMG[411],"Boavista-RJ":IMG[412],"CRA-MS":IMG[413],"CRAC":IMG[414],"Campinense":IMG[415],"Capitão Poço":IMG[416],"Capivariano":IMG[417],"Castanhal":IMG[418],"Ceilândia":IMG[419],"Centro-Oeste-GO":IMG[420],"Chapada":IMG[421],"Cianorte":IMG[422],"Cruzeiro-AL":IMG[423],"Democrata-GV":IMG[424],"Desportiva Ferroviária":IMG[425],"Dorense":IMG[426],"Ferroviário":IMG[427],"Fluminense-PI":IMG[428],"Foz do Iguaçu":IMG[429],"Galvez":IMG[430],"Galícia":IMG[431],"Genus":IMG[432],"Guarany de Bagé":IMG[433],"Guaraí":IMG[434],"Gurupi":IMG[435],"Horizonte":IMG[436],"Humaitá":IMG[437],"IAPE":IMG[438],"Imperatriz":IMG[439],"Independência":IMG[440],"Itabaiana":IMG[441],"Ivinhema":IMG[442],"Jacuipense":IMG[443],"Jataiense":IMG[444],"Jequié":IMG[445],"Laguna-RN":IMG[446],"Luverdense":IMG[447],"Madureira":IMG[448],"Maguary":IMG[449],"Manauara":IMG[450],"Manaus FC":IMG[451],"Maranhão-MA":IMG[452],"Maricá":IMG[453],"Mixto":IMG[454],"Monsoon":IMG[455],"Nacional de Patos":IMG[456],"Naviraiense":IMG[457],"Nova Iguaçu":IMG[458],"Nova Mutum":IMG[459],"Novo Hamburgo":IMG[460],"Náutico-RR":IMG[461],"Operário-MS":IMG[462],"Operário-VG":IMG[463],"Oratório-AP":IMG[464],"Pantanal-MS":IMG[465],"Paranoá":IMG[466],"Parnahyba":IMG[467],"Penedense":IMG[468],"Pombal":IMG[469],"Porto Vitória":IMG[470],"Porto-BA":IMG[471],"Portuguesa-RJ":IMG[472],"Portuguesa-SP":IMG[473],"Potyguar":IMG[474],"Primavera":IMG[475],"Princesa do Solimões":IMG[476],"Quixadá":IMG[477],"Real Brasília":IMG[478],"Real Noroeste":IMG[479],"Rio Branco FC":IMG[480],"River-PI":IMG[481],"River-RR":IMG[482],"Sampaio Corrêa-RJ":IMG[483],"Santa Catarina-SC":IMG[484],"Santa Cruz-PE":IMG[485],"Santa Cruz-RN":IMG[486],"Santa Rosa-PA":IMG[487],"Serra Branca":IMG[488],"Sousa":IMG[489],"São Francisco-AC":IMG[490],"São Joseense":IMG[491],"São Luiz":IMG[492],"Tombense":IMG[493],"Treze":IMG[494],"União-MT":IMG[495],"Velo Clube":IMG[496],"Vitória-ES":IMG[497],"Vitória-PE":IMG[498],"Várzea Grande-MT":IMG[499]});
 const logoChave=n=>{if(!n)return '';if(LOGO[n])return n;if(n==='Amazonas')return 'Amazonas FC';const a={'Amazonas FC':'Amazonas FC','Amazonas FC.png':'Amazonas FC','Red Bull Bragantino':'Bragantino-SP','Bragantino':'Bragantino-PA'};return a[n]&&LOGO[a[n]]?a[n]:n};const escudo=n=>{const chave=logoChave(n),z=LOGO[chave];if(n&&n.startsWith('Seleção '))return `<span class="esc">${z?`<img src="${z}" alt="" onerror="this.remove()">`:''}</span>`;const ini=String(n||'').split(/[ -]/).filter(Boolean).map(x=>x[0]).join('').slice(0,3).toUpperCase();return `<span class="esc${z?'':' sem'}">${z?'':ini}${z?`<img src="${z}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
 // posição: [ajustes nos atributos, gols por jogo, assistências por jogo]
-const POS={'Zagueiro':[[-3,-18,-6,-12,6,6,14],.05,.02],'Lateral esquerdo':[[7,-10,2,0,0,-6,5],.04,.13],'Lateral direito':[[7,-10,2,0,0,-6,5],.04,.13],'Volante':[[-2,-8,4,-4,4,0,10],.07,.09],'Meia':[[0,0,9,6,-4,-6,-10],.22,.28],'Ponta esquerda':[[9,1,0,9,-6,-10,-16],.32,.24],'Ponta direita':[[9,1,0,9,-6,-10,-16],.32,.24],'Centroavante':[[0,9,-6,0,2,6,-22],.52,.13]};
+const POS={'Zagueiro':[[-3,-18,-6,-12,6,6,14],.09,.04],'Lateral esquerdo':[[7,-10,2,0,0,-6,5],.08,.14],'Lateral direito':[[7,-10,2,0,0,-6,5],.08,.14],'Volante':[[-2,-8,4,-4,4,0,10],.12,.11],'Meia':[[0,0,9,6,-4,-6,-10],.22,.28],'Ponta esquerda':[[9,1,0,9,-6,-10,-16],.32,.24],'Ponta direita':[[9,1,0,9,-6,-10,-16],.32,.24],'Centroavante':[[0,9,-6,0,2,6,-22],.52,.13]};
 const A=['Ritmo','Chute','Passe','Drible','Físico','Cabeceio','Defesa'],$$=Math.round,lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 let W,P,me={n:'',num:9,pais:'Brasil',id:16,alt:175,peso:68,pos:'Centroavante',perna:'Direita'},mudo=false,ac;
 function som(notas,dur=.12){if(auto||mudo)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();notas.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*dur;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+dur*1.6);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+dur*1.6)})}catch(e){}}
@@ -195,7 +197,7 @@ const dataFmt=()=>P&&P.data?`${meses[P.data.mes-1]} de ${P.data.ano}`:'Janeiro d
 function avancaMeses(n){if(!P.data)return;P.data.mes+=n;while(P.data.mes>12){P.data.mes-=12;P.data.ano++}}
 const card=()=>`<h2>${esc(me.n)}, camisa ${me.num}</h2><small>${esc(me.pos)} · perna dominante: ${esc(me.perna)}</small>`;
 const campo=(id,r,v,a,b)=>`<label>${r}<input id="${id}" type="number" min="${a}" max="${b}" value="${v}"></label>`;
-function intro(){carreira=false;pausada=null;filaFesta.length=0;$('festa')?.remove();view(`<h2>Crie seu jogador</h2>
+function intro(){carreira=false;pausada=null;filaFesta.length=0;$('festa')?.remove();$('surpresa')?.remove();view(`<h2>Crie seu jogador</h2>
 <label>Nome<input id="nm" maxlength="18" value="${esc(me.n)}" placeholder="Seu nome"></label>${campo('nu','Número da camisa',me.num,1,99)}
 <label>País<select id="pa">${Object.keys(PA).map(p=>`<option${p==me.pais?' selected':''}>${p}</option>`).join('')}</select></label>
 <label>Posição</label><select id="po" hidden>${Object.keys(POS).map(p=>`<option${p==me.pos?' selected':''}>${p}</option>`).join('')}</select><div class="pos-field" id="posfield" aria-label="Escolha a posição no campo">${Object.keys(POS).map(p=>`<button type="button" class="pos-choice${p===me.pos?' sel':''}" data-pos="${p}">${p}</button>`).join('')}</div><p id="poshint" style="text-align:center;margin:4px 0;font-size:13px">Posição escolhida: <b>${me.pos}</b></p><div class="foot-choice"><b>Perna dominante</b><div><button type="button" class="foot-btn${me.perna==='Esquerda'?' sel':''}" data-foot="Esquerda">◀ Esquerda</button><button type="button" class="foot-btn${me.perna==='Direita'?' sel':''}" data-foot="Direita">Direita ▶</button></div><small id="foothint">Perna escolhida: ${me.perna}</small></div>
@@ -259,15 +261,15 @@ function careerHub(back){
 }
 function confirmaSim(back){view('<h2>Simular até o fim?</h2><p>O jogo faz as escolhas por você e a carreira termina.</p>');btn('Simular',()=>simular(back),'d');btn('Continuar jogando',back)}
 function simular(back){
- back();
+ P._simulou=true;back();
  // parte das opções que já estão na tela em que a carreira foi pausada
  fila=atalho?[...atalho]:[...$('car').querySelectorAll('button')].map(x=>x._acao).filter(Boolean);
  const ignorar=/Voltar(?! ao resultado)|Refazer|Ver campeões|Ver tabela|Ver chaveamento|Aposentar/;
  auto=true;
- try{for(let k=0;auto&&k<20000;k++){const uteis=fila.filter(x=>!ignorar.test(x[0]));const e=uteis.find(x=>/Jogar equilibrado|Próxima temporada|Ver fim|Continuar/.test(x[0]))||uteis[0];if(!e)break;e[1]()}}
+ try{for(let k=0;auto&&k<20000;k++){const uteis=fila.filter(x=>!ignorar.test(x[0]));const e=uteis.find(x=>/Equilibrado|Próxima temporada|Ver fim|Continuar/.test(x[0]))||uteis[0];if(!e)break;e[1]()}}
  finally{auto=false}
 }
-function sair(back){view('<h2>Sair da carreira?</h2><p>Esta carreira será perdida.</p>');btn('Sair e criar outra',intro,'d');btn('Continuar jogando',back)}
+function sair(back){view('<h2>Sair da carreira?</h2><p>Esta carreira será perdida.</p>');btn('Sair e criar outra',()=>{apaga();intro()},'d');btn('Continuar jogando',back)}
 function status(back){view(`${card()}<h2>Meus status</h2><div class="box">${me.pos}, ${P.age} anos<br>${dataFmt()}<br>${medidas()}<p class="big">GER ${P.o}</p>Potencial: ${'⭐'.repeat(P.est)}</div><div class="box">${attrs()}</div>`);btn('Voltar',back,'d')}
 function stats(back){view(`${card()}<h2>Minhas estatísticas</h2>${P.meio?`<p>Temporada atual · ${dataFmt()}</p>${mini([['Jogos',P.meio.j],...statsPos(P.meio),['Nota média',P.meio.nota.toFixed(1)]])}`:''}<p>Carreira profissional</p>${mini([['Jogos',somaH('j')],...COLS[me.pos].map(k=>[k[1],somaH(k[0])])])}<p>Seleção: <b>${P.sj}</b> jogos · <b>${P.sg}</b> gols</p>${''}<div class="box">${P.tit.length?'🏆 '+P.tit.join('<br>🏆 '):'Nenhum título ainda'}</div>${table()}`);btn('Voltar',back,'d')}
 const base=()=>P.age<17;
@@ -280,13 +282,15 @@ if(leque.length<18)leque=[...origem].sort((a,b)=>Math.abs(a[1]-P.o)-Math.abs(b[1
 // evita repetir os clubes das últimas propostas
 const vistos=P._vistos||[],novos=leque.filter(c=>!vistos.includes(c[0]));
 let l=mix(novos.length>=3?novos:leque).slice(0,3);
+const guardada=P._oferta&&P._oferta.t===P.h.length?P._oferta.l:null;
 if(P.o>=88&&!base()){const elite=mix(mundo.filter(c=>grandes.includes(c[0])&&cabe(c)));l=[...elite.slice(0,2),...l].filter((c,i,a)=>a.findIndex(x=>x[0]===c[0])===i).slice(0,3)}
 if(!l.length){const perto=(base()?casa:mundo).filter(c=>c!=P.club).sort((a,b)=>Math.abs(a[1]-P.o)-Math.abs(b[1]-P.o));l=mix(perto.slice(0,6)).slice(0,2)}
-P._vistos=[...l.map(c=>c[0]),...vistos].slice(0,12);
+if(guardada)l=[...guardada];else{P._oferta={t:P.h.length,l:[...l]};P._vistos=[...l.map(c=>c[0]),...vistos].slice(0,12)}
 if(P.club&&P.club[1]<=P.o+10)l.push(P.club);
 view(`${card()}<h2>${P.age} anos, GER ${P.o}</h2><p>${base()?'Em qual base você quer treinar?':'Onde você joga esta temporada?'}</p>${P.h.length?'':'<div class="box">👉 <b>Toque em um clube para começar a temporada.</b><br><small>Para ver seu jogador, as tabelas e a seleção, use <b>Minha carreira</b> na barra de baixo.</small></div>'}`);
 l.forEach(c=>btn(`${escudo(c[0])}${c[0]}${base()?' (base)':''}${c==P.club?', ficar':''}<small>${ligaDoClube(c)} · Força ${c[1]}. Você seria: ${papel(c)[0]}</small>`,()=>first(c)));
-menus(offers);if(P.age>=38)btn('Aposentar',finish)}
+menus(offers);if(P.age>=38)btn('Aposentar',finish);
+if(!auto){salva(null);surpresa()}}
 const vary=x=>Math.max(0,$$(x*(.7+Math.random()*.6)));
 function limiteStatsLiga(c){
  const p=pais(c),d=c[2]||'';
@@ -296,16 +300,84 @@ function limiteStatsLiga(c){
  if(p==='Inglaterra'&&d==='Championship')return{g:18,as:14};
  return{g:99,as:99};
 }
+// ===== salvar a carreira: guarda o grafo inteiro, mantendo as ligações entre clubes =====
+const CHAVE='ibsCarreira';
+function congela(raiz){const ids=new Map(),t=[];
+ const f=v=>{if(typeof v==='number'&&!isFinite(v))return{n:String(v)};if(typeof v==='function'||v===undefined)return null;if(v===null||typeof v!=='object')return v;
+  let i=ids.get(v);if(i===undefined){i=t.length;ids.set(v,i);t.push(0);
+   t[i]=v instanceof Set?['s',[...v].map(f)]:v instanceof Map?['m',[...v].map(([k,x])=>[f(k),f(x)])]:Array.isArray(v)?['a',v.map(f)]:['o',Object.entries(v).map(([k,x])=>[k,f(x)])]}
+  return{r:i}};
+ const topo=f(raiz);return JSON.stringify([topo,t])}
+function descongela(texto){const[topo,t]=JSON.parse(texto),o=t.map(([k])=>k==='s'?new Set():k==='m'?new Map():k==='a'?[]:{});
+ const f=v=>v&&typeof v==='object'?('r'in v?o[v.r]:Number(v.n)):v;
+ t.forEach(([k,d],i)=>{if(k==='s')d.forEach(x=>o[i].add(f(x)));else if(k==='m')d.forEach(([a,b])=>o[i].set(f(a),f(b)));else if(k==='a')d.forEach(x=>o[i].push(f(x)));else d.forEach(([a,b])=>o[i][a]=f(b))});
+ return f(topo)}
+function salva(fim){try{localStorage.setItem(CHAVE,congela({v:1,me,P,W,fim}))}catch(e){}}
+function apaga(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+function lido(){try{const x=localStorage.getItem(CHAVE);const d=x&&descongela(x);return d&&d.v===1&&d.P&&d.W?d:null}catch(e){return null}}
+function entraCarreira(){const d=lido();carreira=false;pausada=null;
+ if(!d)return intro();
+ view(`<h2>Carreira salva</h2><div class="box">${d.P.club?escudo(d.P.club[0]):''}<b>${esc(d.me.n||'Craque')}</b><br>${d.me.pos} · ${d.P.age} anos · GER ${d.P.o}${d.P.club?'<br>'+esc(d.P.club[0]):''}<br><small>${d.P.h.length} temporada(s) · ${d.P.t} título(s)</small></div>`);
+ btn('▶ Continuar carreira',()=>{me=d.me;P=d.P;W=d.W;carreira=true;pausada=null;d.fim!==null&&d.fim!==undefined?finish(d.fim):offers()},'d');
+ btn('Nova carreira',()=>{view('<h2>Começar outra?</h2><p>A carreira salva será apagada.</p>');btn('Apagar e criar outra',()=>{apaga();intro()},'d');btn('Voltar',entraCarreira)});
+ btn('Voltar ao lobby',home)}
+// ===== hall da fama =====
+function leHall(){try{return JSON.parse(localStorage.getItem('ibsHall'))||[]}catch(e){return[]}}
+function entraHall(r){const l=[...leHall(),r].sort((a,b)=>b.nivel-a.nivel||b.pts-a.pts).slice(0,10);try{localStorage.setItem('ibsHall',JSON.stringify(l))}catch(e){}return l.indexOf(r)+1}
+function hall(){carreira=false;const l=leHall();
+ view(`<h2>🏛️ Hall da fama</h2>${l.length?l.map((r,i)=>`<div class="box hall"><b>${['🥇','🥈','🥉'][i]||i+1+'º'} ${esc(r.nome)}</b> · ${esc(r.titulo)}<br><small>${esc(r.pos)} · auge ${r.auge} · ${r.t} títulos · ${r.b} Bola(s) de Ouro · ${r.g} gols · ${r.as} assistências${r.sim?' · simulada':''}</small></div>`).join(''):'<p>Termine uma carreira para entrar aqui.</p>'}`);
+ btn('Voltar ao lobby',home,'d')}
+// ===== lance decisivo nas finais =====
+const temFinalJogavel=nome=>!/Brasileirão|Pré-Libertadores|Base|base/.test(nome);
+function lance(nome,c,continuar){
+ const sorte=chanceCampeonato(nome,c,P._ligaTemporada),copaBR=/Copa do Brasil/.test(nome)&&P.copa,eu=c[0];
+ if(copaBR){const final=P.copa.campeao===eu||P.copa.vice===eu;if(auto||!final)return continuar(sorte)}
+ else if(auto||!temFinalJogavel(nome)||nome===nomeLiga(pais(c),c[2]||'')||!(sorte||Math.random()<.2))return continuar(sorte);
+ const atras=['Zagueiro','Lateral esquerdo','Lateral direito','Volante'].includes(me.pos);
+ const[titulo,texto,botao,attr]=atras?['🛡️ Último homem','O atacante vai sair na cara do gol. Desarme na hora certa!','Desarmar',atr(6)]:R(2)?['🎯 Falta na entrada da área','Último minuto. Bata quando a bola estiver no verde.','Bater a falta',atr(1)]:['⚡ Cara a cara','Só você e o goleiro. Finalize no tempo certo.','Finalizar',atr(1)];
+ const larg=lim(.2+(attr-65)/250,.15,.34),ini=.1+Math.random()*(.8-larg);
+ view(`<div class="lance"><small>FINAL · ${esc(nome)}</small><h2>${titulo}</h2><p>${texto}</p><div class="mira"><u style="left:${ini*100}%;width:${larg*100}%"></u><i style="animation-delay:-${(Math.random()*2).toFixed(2)}s"></i></div></div>`);
+ som([220,220,330],.14);
+ const decide=ok=>{
+  if(copaBR){const era=P.copa.campeao===eu;if(ok!==era)trocaFinal()}
+  continuar(ok,{ok,atras})};
+ const b=btn(botao,()=>{const m=$('car').querySelector('.mira');if(!m)return;const r=m.getBoundingClientRect(),p=m.querySelector('i').getBoundingClientRect(),x=(p.left+p.width/2-r.left)/r.width,ok=x>=ini-.015&&x<=ini+larg+.015;
+  m.querySelector('i').style.animationPlayState='paused';som(ok?[523,659,784,1047]:[300,200],.15);
+  $('car').querySelectorAll('.lance~button').forEach(y=>y.disabled=true);
+  $('car').querySelector('.lance h2').textContent=ok?(atras?'DESARMOU! 🏆':'GOOOL! 🏆'):(atras?'Passou... 😞':'Para fora... 😞');travaBarra(true);
+  setTimeout(()=>decide(ok),1100)},'d');
+ atalho=[['Continuar',()=>decide(sorte)]]}
+function trocaFinal(){const C=P.copa,a=C.campeao,b=C.vice;C.campeao=b;C.vice=a;C.fase[b]='Campeão';C.fase[a]='Vice-campeão';
+ const vira=o=>{for(const k in o){const v=o[k];if(v===a)o[k]=b;else if(v===b)o[k]=a;else if(Array.isArray(v)&&v[0]===a||Array.isArray(v)&&v[0]===b){const outro=v[0]===a?b:a;o[k]=Object.values(W).flat().find(x=>x[0]===outro)||v}else if(v&&typeof v==='object')vira(v)}};
+ (C.rod.Final||[]).forEach(vira)}
+// ===== proposta surpresa =====
+function surpresa(){
+ if(auto||base()||P.h.length<2||!P.club)return;
+ if(!P._surpresa||P._surpresa.t!==P.h.length){
+  const alvo=embaralha(Object.values(W).flat().filter(c=>c[0]!==P.club[0]&&c[1]>=Math.max(P.club[1]+6,82)&&c[1]<=P.o+12))[0];
+  P._surpresa={t:P.h.length,c:alvo&&Math.random()<.22?alvo:null}}
+ const c=P._surpresa.c;if(!c)return;
+ const d=document.createElement('div');d.id='surpresa';d.setAttribute('role','dialog');let toques=0;
+ d.innerHTML=`<div><h2>📞 Seu empresário ligou!</h2><p>Um gigante quer você. Toque para descobrir quem é.</p><div class="misterio">${escudo(c[0])}</div><p class="nome">???</p><button type="button" class="rev">Revelar (1/3)</button><button type="button" class="sim" hidden>Aceitar proposta</button><button type="button" class="nao">Recusar</button></div>`;
+ document.body.appendChild(d);som([660,880,660,880],.12);
+ const m=d.querySelector('.misterio'),rev=d.querySelector('.rev');
+ rev.onclick=()=>{toques++;m.dataset.n=toques;som([330+toques*140],.18);
+  if(toques<3){rev.textContent=`Revelar (${toques+1}/3)`;return}
+  rev.hidden=true;d.querySelector('.sim').hidden=false;d.querySelector('.nome').innerHTML=`<b>${esc(c[0])}</b><br><small>${esc(ligaDoClube(c))} · Força ${c[1]} · Você seria: ${papel(c)[0]}</small>`;som([523,659,784,1047],.14)};
+ d.querySelector('.nao').onclick=()=>{P._surpresa.c=null;salva(null);d.remove()};
+ d.querySelector('.sim').onclick=()=>{P._surpresa.c=null;d.remove();first(c)}}
+function sorteiaGols(j,p){let n=0;for(let i=0;i<j;i++)if(Math.random()<p)n++;return n}
 function half(c,m,total){const ref=c[1]-(base()?5:0),play=lim(papel(c)[1]+(m.min||0),.08,1),hurt=Math.random()<lim((m.les??.08)-(atr(4)-60)/900,0,.6);
 const j=total?Math.max(1,Math.min(total,vary(total*play*(hurt?.45:1)))):Math.max(1,vary((base()?14:24)*play*(hurt?.45:1))),[,pg,pa]=POS[me.pos];
 const liga=W[pais(c)].filter(x=>(x[2]||'')==(c[2]||'')),media=liga.reduce((s,x)=>s+x[1],0)/liga.length;
 const L=base()?44+(c[1]-50)*.3:media,dif=lim(1-(L-50)/170,.72,1.05),fGol=v=>lim(.7+(v-L)/32,.2,1.45)*dif,fAss=v=>lim(.7+(v-L)/32,.2,1.45)*dif;
 const zag=me.pos==='Zagueiro',fin=zag?atr(5):atr(1)*.6+atr(0)*.2+atr(5)*.2,cri=atr(2)*.78+atr(3)*.22,nivel=base()?28:0;
 const bonusDrible=bonusAtributo(atr(3))*.25;
-const g=vary(j*Math.min(.85,pg*fGol(fin)*(1+(bonusAtributo(atr(1))+bonusDrible)*.15)*(m.gol||1))),as=vary(j*Math.min(.45,pa*fAss(cri)*(1+(bonusAtributo(atr(2))+bonusDrible)*.15)*(m.ass||1)));
-const recua=['Zagueiro','Lateral esquerdo','Lateral direito','Volante'].includes(me.pos),sg=['Zagueiro','Lateral esquerdo','Lateral direito'].includes(me.pos)?Math.min(j,vary(j*lim(.3+(atr(6)+nivel-ref)/100,.1,.46))):0;
+const atras=['Zagueiro','Lateral esquerdo','Lateral direito','Volante'].includes(me.pos),piso=v=>atras?Math.max(.65,v):v,conta=p=>{let n=0;for(let i=0;i<j;i++)if(Math.random()<p)n++;return n};
+const g=conta(Math.min(.85,pg*piso(fGol(fin))*(1+(bonusAtributo(atr(1))+bonusDrible)*.15)*(m.gol||1))),as=conta(Math.min(.45,pa*piso(fAss(cri))*(1+(bonusAtributo(atr(2))+bonusDrible)*.15)*(m.ass||1)));
+const recua=['Zagueiro','Lateral esquerdo','Lateral direito','Volante'].includes(me.pos),sg=['Zagueiro','Lateral esquerdo','Lateral direito'].includes(me.pos)?Math.min(j,vary(j*lim(.3+(atr(6)+nivel-ref)/100,.1,.46)*(m.def||1))):0;
 const q=lim(1+(P.o-ref)/30+(atr(6)+nivel-ref)/150+Math.random()*.5-.25,.45,1.7);
-const nota=lim(6+(me.pos==='Meia'||me.pos.startsWith('Ponta')||me.pos==='Centroavante'?.15:recua?.05:0)+(m.def&&recua?.15:0)+(P.o-ref)/30+(recua?(q-.75)*1.1:((g+as)/j-(pg+pa)*.7)*1.3)*.9+Math.random()*.6-.3,4.5,9.4);
+const nota=lim(6+(me.pos==='Meia'||me.pos.startsWith('Ponta')||me.pos==='Centroavante'?.15:recua?.05:0)+(m.nota||0)+(P.o-ref)/30+(recua?(q-.75)*1.1:((g+as)/j-(pg+pa)*.7)*1.3)*.9+Math.random()*.6-.3,4.5,9.4);
 const ex={};COLS[me.pos].forEach(k=>{if(k[3])ex[k[0]]=vary(j*k[3]*q*(['des','int','aer','rec','cor','blq'].includes(k[0])?m.def||1:1))});
 return{...ex,j,g,as,sg,hurt,play,nota,ca:vary(j*(recua?.18:.09)*(m.car||1)),cv:Math.random()<(recua?.12:.06)*(m.car||1)?1:0,mec:Math.min(j,vary(j*Math.max(0,nota-6.3)/6))}}
 function anim(titulo,s,next){if(auto)return next();const meus=Math.round(s.j)||0,n=Math.max(Math.round(s.total)||0,meus),nome=String(titulo),entrou=new Set(embaralha([...Array(n).keys()]).slice(0,meus));
@@ -313,12 +385,13 @@ function anim(titulo,s,next){if(auto)return next();const meus=Math.round(s.j)||0
  <div class="sim-placar"><small>Jogos</small><b><span id="simv">0</span> de <span id="simn">0</span></b></div><div class="sim-barra"><u></u></div><div class="sim-jogos">${'<i></i>'.repeat(n)}</div><small>Verde: você jogou. Branco: ficou fora.</small></div>
  <div class="box nums">${statsPos(s).map(x=>`<div><b data-n="${x[1]}">0</b>${x[0]}</div>`).join('')}</div>`);
  travaBarra(true);const tela=$('car'),passo=Math.max(110,Math.min(220,3600/(n||1)));let k=0;
- (function joga(){if(k<n){k++;const f=k/n;tela.querySelector('#simn').textContent=k;tela.querySelector('.sim-barra u').style.width=f*100+'%';tela.querySelectorAll('.sim-jogos i')[k-1].className=entrou.has(k-1)?'feito':'fora';let v=0;entrou.forEach(x=>{if(x<k)v++});tela.querySelector('#simv').textContent=v;
+ const marca=tela.querySelector('.sim');(function joga(){if(!marca.isConnected)return;if(k<n){k++;const f=k/n;tela.querySelector('#simn').textContent=k;tela.querySelector('.sim-barra u').style.width=f*100+'%';tela.querySelectorAll('.sim-jogos i')[k-1].className=entrou.has(k-1)?'feito':'fora';let v=0;entrou.forEach(x=>{if(x<k)v++});tela.querySelector('#simv').textContent=v;
    tela.querySelectorAll('b[data-n]').forEach(b=>b.textContent=$$(b.dataset.n*f));som([420+f*380],.09);setTimeout(joga,passo)}
   else{if(s.g)som([523,659,784,1047]);btn('Continuar',()=>next(),'d');travaBarra(false)}})()}
-function preJogo(c,titulo,continuar){view(`${card()}<h2>${titulo}</h2><div class="box">${escudo(c[0])}${c[0]}<small class="club-league">${ligaDoClube(c)}</small><br><small>Escolha seu estilo. Toda escolha tem vantagem e risco.</small></div>`);const defende=['Zagueiro','Lateral esquerdo','Lateral direito','Volante'].includes(me.pos);
-if(defende)btn('🛡️ Marcar forte<small>+desarmes e nota, mais cartões</small>',()=>{P.moral=lim((P.moral||60)+2,0,100);continuar({gol:.9,ass:.9,def:1.25,car:1.3,les:.11})},'d');
-if(!defende)btn('⚡ Buscar o gol<small>+ataque, menos criação e mais desgaste</small>',()=>{P.moral=lim((P.moral||60)+2,0,100);continuar({gol:1.16,ass:.82,les:.12,min:.03})},'d');btn('🎯 Criar jogadas<small>+assistências, menos finalização</small>',()=>{P.moral=lim((P.moral||60)+3,0,100);continuar({gol:.86,ass:1.2,min:.02})});btn('🧠 Jogar equilibrado<small>regularidade e menor risco</small>',()=>{P.moral=lim((P.moral||60)+1,0,100);continuar({gol:1,ass:1})})}
+function preJogo(c,titulo,continuar){view(`${card()}<h2>${titulo}</h2><div class="box">${escudo(c[0])}${c[0]}<small class="club-league">${ligaDoClube(c)}</small><br><small>Escolha seu estilo. Toda escolha tem vantagem e risco.</small></div>`);const joga=(moral,m)=>()=>{P.moral=lim((P.moral||60)+moral,0,100);continuar(m)};
+btn('⚡ Avançar<small>+gols e assistências, defende menos e mais risco de lesão</small>',joga(2,{gol:1.35,ass:1.15,def:.9,min:.03,les:.11}),'d');
+btn('⚖️ Equilibrado<small>um pouco de tudo, com risco normal</small>',joga(1,{gol:1.1,ass:1.05,def:1.05,nota:.15}));
+btn('🛡️ Recuar<small>+defesa, assistências e menos lesão, faz menos gols</small>',joga(2,{gol:.8,ass:1.15,def:1.3,nota:.15,les:.04}))}
 const G_=['g','Gols','G'],A_=['as','Assistências','A'],SG_=['sg','Sem sofrer gol','SG'],DES=['des','Desarmes','DES',2.2],INT=['int','Interceptações','INT',1.6],DRI=['dri','Dribles certos','DRI',2.4],FIN=['fin','Finalizações no gol','FIN',1.5],PD=['pd','Passes decisivos','PD',1.8];
 // toda posição tem 6: gols, assistências e 4 do seu jeito de jogar
 const CRU=['cru','Cruzamentos certos','CRU',1.4],AER=['aer','Duelos aéreos vencidos','AER',3],ARR=['arr','Arrancadas','ARR',2],PAS=['pas','Passes certos','PAS',36];
@@ -378,7 +451,7 @@ function nomeEstadual(c){return 'Campeonato '+ufDe(c)}
 const ESTADUAIS_ATIVOS=['Pernambucano','Paulista','Paranaense','Mineiro','Goiano','Gaúcho','Cearense','Catarinense','Carioca','Capixaba','Baiano'];
 const temEstadual=c=>ESTADUAIS_ATIVOS.includes(ufDe(c));
 function chanceCampeonato(nome,c,liga){if(nome==='Pré-Libertadores')return false;if(/Copa do Brasil/.test(nome)&&P.copa)return P.copa.campeao===c[0];if(/Brasileirão Série C/.test(nome)&&P.brFim)return P.brFim.cChamp===c;if(/Brasileirão Série D/.test(nome)&&P.brFim)return P.brFim.dChamp===c;if(/^Brasileirão/.test(nome))return liga.pos===1;if(nome===nomeLiga(pais(c),c[2]||''))return liga.pos===1;const f=c[1];if(/Libertadores|Champions League/.test(nome))return Math.random()<lim((f-74)/60,.005,.28);if(/Sul-Americana|Europa League/.test(nome))return Math.random()<lim((f-70)/60,.01,.3);if(/^Campeonato /.test(nome)&&!/Copa/.test(nome))return Math.random()<lim((f-66)/45,.02,.55);return Math.random()<lim((f-70)/55,.01,.35)}
-function faseCompeticao(nome,c,liga,ganhou){if(nome==='Pré-Libertadores')return P._vagas.ties.find(t=>t.a===c[0])?.v===c[0]?'Classificado':'Eliminado';if(temEstadual(c)&&nome===nomeEstadual(c))return estadual(nome,c,ganhou);if(ganhou)return 'Campeão';if(/^Campeonato /.test(nome)&&!/(Copa|Mundial|Libertadores|Champions League|Europa League|Sul-Americana)/.test(nome))return `${liga.pos}º lugar na liga`;if(/Copa do Brasil/.test(nome)&&P.copa&&P.copa.fase[c[0]])return P.copa.fase[c[0]];if(/Brasileirão Série (C|D)/.test(nome)&&P.brFim&&P.brFim.fase[c[0]])return P.brFim.fase[c[0]];if(/Brasileirão|Campeonato Brasileiro Série D|Campeonato (Inglês|Espanhol|Francês|Alemão|Italiano)|Segunda|Championship|Ligue 2|Bundesliga|Serie B/.test(nome))return `${liga.pos}º lugar na liga`;const fases=/Libertadores|Champions League|Europa League|Sul-Americana/.test(nome)?['fase de grupos','oitavas de final','quartas de final','semifinalista','finalista']:['1ª fase','16 avos de final','oitavas de final','quartas de final','semifinalista'];const pr=lim(.5+(c[1]-78)/50,.2,.75);let k=0;while(k<fases.length-1&&Math.random()<pr)k++;return fases[k]}
+function faseCompeticao(nome,c,liga,ganhou,vice){if(nome==='Pré-Libertadores')return P._vagas.ties.find(t=>t.a===c[0])?.v===c[0]?'Classificado':'Eliminado';if(temEstadual(c)&&nome===nomeEstadual(c))return estadual(nome,c,ganhou,vice);if(ganhou)return 'Campeão';if(/^Campeonato /.test(nome)&&!/(Copa|Mundial|Libertadores|Champions League|Europa League|Sul-Americana)/.test(nome))return `${liga.pos}º lugar na liga`;if(/Copa do Brasil/.test(nome)&&P.copa&&P.copa.fase[c[0]])return P.copa.fase[c[0]];if(/Brasileirão Série (C|D)/.test(nome)&&P.brFim&&P.brFim.fase[c[0]])return P.brFim.fase[c[0]];if(/Brasileirão|Campeonato Brasileiro Série D|Campeonato (Inglês|Espanhol|Francês|Alemão|Italiano)|Segunda|Championship|Ligue 2|Bundesliga|Serie B/.test(nome))return `${liga.pos}º lugar na liga`;const fases=/Libertadores|Champions League|Europa League|Sul-Americana/.test(nome)?['fase de grupos','oitavas de final','quartas de final','semifinalista','finalista']:['1ª fase','16 avos de final','oitavas de final','quartas de final','semifinalista'];const pr=lim(.5+(c[1]-78)/50,.2,.75);let k=0;while(k<fases.length-1&&Math.random()<pr)k++;return fases[k]}
 function competenciaEhLiga(nome){return !/Série D/.test(nome)&&(/^Campeonato /.test(nome)||/Brasileirão|Brasileiro Série|La Liga 2|Championship|Ligue 2|Bundesliga|Serie B/.test(nome))&&!/(Copa|Mundial|Libertadores|Champions League|Europa League|Sul-Americana)/.test(nome)}
 function tabelaDaCompeticao(nome){const p=pais(P.club),d=P.club&&P.club[2]||'';const r=P.tab&&P.tab.res&&P.tab.res[p];if(!r)return null;const alvo=nomeLiga(p,d);return r.find(x=>x.nome===alvo)||r[0]}
 function verTabelaCompeticao(nome,back){if(/^Brasileirão/.test(nome))return divisoes(back);const p=pais(P.club)||me.pais,l=tabelaDaCompeticao(nome);let html=`${card()}<h2>Ver tabela</h2><p>${esc(nome)} · ${esc(p)}</p>`;if(l)html+=`<div class="tb"><table><tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>SG</th></tr>${l.linhas.map((x,k)=>`<tr class="${x.c==P.club?' eu':''}"><td>${k+1}</td><td class="tm">${escudo(x.n)}${esc(x.n)}</td><td><b>${x.p}</b></td><td>${x.v+x.e+x.d}</td><td>${x.v}</td><td>${x.e}</td><td>${x.d}</td><td>${x.sg}</td></tr>`).join('')}</table></div>`;else html+='<p>A tabela desta competição ainda não foi gerada.</p>';view(html);btn('Voltar ao resultado',back,'d')}
@@ -466,12 +539,12 @@ const chaveFase=nome=>`${P.anoBase}-${P._temp??P.h.length}-${nome}`;
 function mataMata(d,vivos,eu,r){const n=Math.log2(vivos.length),nomes=['Quartas de final','Semifinais','Final'],titulos=n>3?['Oitavas de final',...nomes]:nomes.slice(3-n);
  titulos.forEach((titulo,k)=>{const jogos=[],prox=[];for(let i=0;i+1<vivos.length;i+=2){const a=vivos[i],b=vivos[i+1],v=a===eu?(k<r?a:b):b===eu?(k<r?b:a):Math.random()<.5?a:b,g=1+R(3),h=R(g);jogos.push({a,b,ga:v===a?g:h,gb:v===b?g:h,v});prox.push(v)}
   d.rodadas.push([titulo,jogos]);if(titulo==='Final'){d.campeao=prox[0];d.vice=jogos[0].a===prox[0]?jogos[0].b:jogos[0].a}vivos=prox})}
-function estadual(nome,c,ganhou){
+function estadual(nome,c,ganhou,vice){
  const eu=c[0],daqui=W.Brasil.filter(x=>nomeEstadual(x)===nome).map(x=>x[0]),extra={Baiano:['Atlético de Alagoinhas','Bahia de Feira','Jacuipense'],Pernambucano:['Santa Cruz','Central','Salgueiro','Maguary','Decisão'],Capixaba:['Rio Branco-ES','Desportiva Ferroviária','Porto Vitória','Real Noroeste']},uf=nome.replace('Campeonato ',''),outros=embaralha([...(ESTADUAL_CLUBES_REAIS[uf]||[]),...(extra[uf]||[])].filter(x=>LOGO[x]));
  // completa a primeira fase com os demais clubes do estado, sem repetir o mesmo clube com nome parecido
  const todos=[...new Set([eu,...daqui])];for(const x of outros){if(todos.length>=12)break;if(!todos.some(y=>logoChave(y)===logoChave(x)||LOGO[y]&&LOGO[y]===LOGO[x]))todos.push(x)}
  const n=todos.length,vagas=n>8?8:n>4?4:2,k=Math.log2(vagas),pr=lim(.5+(c[1]-68)/50,.25,.75);
- let r=0;if(ganhou)r=k+1;else while(r<k&&Math.random()<pr)r++;
+ let r=0;if(ganhou)r=k+1;else if(vice)r=k;else while(r<k&&Math.random()<pr)r++;
  const t=Object.fromEntries(todos.map(x=>[x,{n:x,v:0,e:0,d:0,sg:0,p:0}]));
  todos.forEach((a,i)=>todos.slice(i+1).forEach(b=>{const dif=(forcaClube(a)-forcaClube(b))/25,x=Math.max(0,Math.round(Math.random()*2.4+dif-.3)),y=Math.max(0,Math.round(Math.random()*2.4-dif-.3));
   for(const [q,m,z] of [[t[a],x,y],[t[b],y,x]]){q.sg+=m-z;if(m>z){q.v++;q.p+=3}else if(m<z)q.d++;else{q.e++;q.p++}}}));
@@ -557,7 +630,9 @@ function mostraFesta(){const f=filaFesta[0];if(!f)return;
  document.body.appendChild(d);som([523,659,784,1047,784,1047,1319],.16);
  d.querySelector('button').onclick=()=>{d.remove();filaFesta.shift();mostraFesta()}}
 function resultadoCompeticao(nome,st,ganhou,next,fase){if(P._campanhas&&!P._campanhas.includes(`${nome}: ${fase}`))P._campanhas.push(`${nome}: ${fase}`);P._stComp=P._stComp||{};P._stComp[chaveFase(nome)]=st;if(auto)return next();const icon=logoCompeticao(nome),volta=()=>resultadoCompeticao(nome,st,ganhou,next,fase);view(`${card()}<div class="competition-result ${ganhou?'win':'loss'}">${icon}<h2>${ganhou?'🏆 Campeão!':'Resultado da competição'}</h2><p>${esc(nome)}</p>${ganhou?`<div class="winner-trophy">${trofeuCompeticao(nome)||'🏆'}</div>`:`<div class="result-ball">⚽</div>`}<p class="campaign-phase"><b>${fase}</b></p>${caminhoHtml(nome,fase)}<p>Jogos do time: ${st.total}. Você jogou: ${st.j}.</p><p>${ganhou?'Você levantou o troféu!':/subiu/.test(fase)?'Acesso conquistado!':'O time foi eliminado nesta fase.'}</p></div>`);if(ganhou)celebra(chaveFase(nome),'CAMPEÃO!',`${esc(nome)}<br><b>${esc(P.club[0])}</b>`,trofeuCompeticao(nome));else som([330,262],.12);const c=caminho(nome,fase);if(c&&!/Copa|Cup|Coppa|Pokal/.test(nome))btn('📋 Ver tabela e mata-mata',()=>verFases(nome,fase,volta),'d');else if(c&&!/Copa do Brasil/.test(nome))btn('Ver chaveamento',()=>verFases(nome,fase,volta),'d');else if(competenciaEhLiga(nome))btn('Ver tabela',()=>verTabelaCompeticao(nome,volta),'d');else btn('Ver chaveamento',()=>verChaveamento(nome,volta),'d');btn('Continuar para o próximo campeonato ▶',()=>next(),'d')}
-function campeonato(c,i){const agenda=P._agendaTemporada||[],nome=agenda[i];if(!nome)return end(c,P._statsTemporada,{j:0,g:0,as:0,sg:0,ca:0,cv:0,mec:0,nota:0},P._extraTemporada||0,null);P._competicaoAtual=i;avancaMeses(2);preJogo(c,`${i+1}/${agenda.length} · ${nome}`,m=>{const ganhou=chanceCampeonato(nome,c,P._ligaTemporada),fase=faseCompeticao(nome,P.club,P._ligaTemporada,ganhou),total=jogosDa(nome,fase,c),st=half(c,m,total);P._disp=(P._disp||0)+total;st.total=total;P._statsTemporada=somaStats(P._statsTemporada||{j:0,g:0,as:0,sg:0,ca:0,cv:0,mec:0,nota:0},st);P.meio=P._statsTemporada;if(ganhou)P._wonTemporada.push(nome);anim(nome,st,()=>resultadoCompeticao(nome,st,ganhou,()=>campeonato(c,i+1),fase))})}
+function campeonato(c,i){const agenda=P._agendaTemporada||[],nome=agenda[i];if(!nome)return end(c,P._statsTemporada,{j:0,g:0,as:0,sg:0,ca:0,cv:0,mec:0,nota:0},P._extraTemporada||0,null);P._competicaoAtual=i;avancaMeses(2);preJogo(c,`${i+1}/${agenda.length} · ${nome}`,m=>lance(nome,c,(ganhou,jogada)=>{const vice=jogada&&!ganhou;
+const fase=vice&&!/Copa do Brasil/.test(nome)&&!(temEstadual(c)&&nome===nomeEstadual(c))?'finalista':faseCompeticao(nome,P.club,P._ligaTemporada,ganhou,vice),total=jogosDa(nome,fase,c),st=half(c,m,total);
+if(jogada?.ok)st[jogada.atras?'des':'g']=(st[jogada.atras?'des':'g']||0)+1;P._disp=(P._disp||0)+total;st.total=total;P._statsTemporada=somaStats(P._statsTemporada||{j:0,g:0,as:0,sg:0,ca:0,cv:0,mec:0,nota:0},st);P.meio=P._statsTemporada;if(ganhou)P._wonTemporada.push(nome);anim(nome,st,()=>resultadoCompeticao(nome,st,ganhou,()=>campeonato(c,i+1),fase))}))}
 function vagasIniciais(){const ordem=W.Brasil.filter(c=>c[2]==='Série A').sort((a,b)=>b[1]-a[1]).map(c=>c[0]);return distribuiVagas(ordem,[])}
 // campeões (Libertadores, Sul-Americana e Copa do Brasil) entram direto e empurram a fila uma posição
 function distribuiVagas(ordem,campeoes){
@@ -709,9 +784,9 @@ const won=P._wonTemporada?[...P._wonTemporada]:[],tenta=(n,p)=>{if(Math.random()
 const liga=P._ligaTemporada||simLigas(c,jovem?0:Math.min(4,s.g/8+s.as/12));
 if(jovem&&!won.length)tenta('Campeonato de base',(c[1]-60)/100+boost);
 let sel='';const forca=PA[me.pais][1];
-if(!jovem&&P.o>=forca-9&&!b.hurt){const sj=3+R(8),sg=vary(sj*Math.max(.03,(P.o-70)/55));P.sj+=sj;P.sg+=sg;P.sel.convocado=true;P.sel.j=(P.sel.j||0)+sj;P.sel.g=(P.sel.g||0)+sg;sel=`Convocado pela ${me.pais}: ${sj} jogos, ${sg} gols. Abra a Central da seleção para jogar amistosos e competições.`;
+if(!jovem&&P.o>=forca-9&&!b.hurt){const sj=3+R(8),sg=sorteiaGols(sj,Math.max(.03,(P.o-70)/55)*Math.min(1,POS[me.pos][1]/.4));P.sj+=sj;P.sg+=sg;P.sel.convocado=true;P.sel.j=(P.sel.j||0)+sj;P.sel.g=(P.sel.g||0)+sg;sel=`Convocado pela ${me.pais}: ${sj} jogos, ${sg} gols. Abra a Central da seleção para jogar amistosos e competições.`;
 const anoC=P.anoBase+P.h.length;if(anoC%4===2){const pr=lim(.62+(forca-82)/40+(P.o-88)/100,.25,.82);let k=0;while(k<4&&Math.random()<pr+(k?0:.18))k++;let fc=['Fase de grupos','16 avos de final','Oitavas de final','Quartas de final','4º lugar'][k],n=[3,4,5,6,8][k];if(k===4&&Math.random()<.5)fc='3º lugar';if(k===4&&Math.random()<pr){n=8;fc=Math.random()<pr?'Campeão':'Vice-campeão'}
-const jc=P.o>=forca-4?n:Math.max(1,R(n)),[,cg,ca_]=POS[me.pos],gc=vary(jc*cg*.8),ac=vary(jc*ca_*.8);P.sj+=jc;P.sg+=gc;P.sel.j+=jc;P.sel.g=(P.sel.g||0)+gc;if(fc==='Campeão'){won.push('Copa do Mundo');P.cp++}
+const jc=P.o>=forca-4?n:Math.max(1,R(n)),[,cg,ca_]=POS[me.pos],gc=sorteiaGols(jc,cg*.8),ac=sorteiaGols(jc,ca_*.8);P.sj+=jc;P.sg+=gc;P.sel.j+=jc;P.sel.g=(P.sel.g||0)+gc;if(fc==='Campeão'){won.push('Copa do Mundo');P.cp++}
 const txt=`Copa do Mundo ${anoC}: ${n} jogos da seleção, você jogou ${jc}${COLS[me.pos].includes(G_)?`, ${gc} gols e ${ac} assistências`:''}. Resultado: ${fc}.`;sel+=' '+txt;if(P._campanhas)P._campanhas.push(`Copa do Mundo ${anoC}: ${fc}`)}}
 if(!hurt&&P.o>=90&&+nota>=6.9&&Math.random()<(c[1]>=85?.3:.06)+(P.o>=94?.15:0)){P.b++;won.push('Melhor do mundo')}
 if(!jovem){P.g+=s.g;P.as+=s.as;P.sgt=(P.sgt||0)+s.sg;P.t+=won.filter(w=>w!='Copa do Mundo'&&w!='Melhor do mundo').length}
@@ -758,7 +833,7 @@ if(won.includes('Melhor do mundo'))celebra('ouro'+P.h.length,'BOLA DE OURO!',`Vo
 won.filter(w=>w==='Campeonato de base').forEach(w=>celebra('base'+P.h.length,'CAMPEÃO!',w,trofeuCompeticao(w)));btn('🏆 Ver campeões',()=>verCampeoes(titulos),'d');btn('Continuar ▶',evolucao,'d');if(P.club)btn('📋 Ver tabelas e mata-matas',()=>minhasCompeticoes(titulos),'d');menus(titulos)};
 const evolucao=()=>{const d=P.o-ger;view(`<h2>Sua evolução</h2><div class="box pop"><p class="big">${ger} → ${P.o}</p>${d>0?'GER subiu '+d:d<0?'GER caiu '+-d:'GER não mudou'}</div>${mudou}${furou?'<div class="taca">🌟 Você superou o que esperavam do seu potencial!</div>':''}<div class="box">${A.map((n,i)=>`<div class="bar"><span>${n}</span><i><u style="width:${atr(i)}%"></u></i><em>${antesA[i]} → ${atr(i)}</em></div>`).join('')}</div>${nivelR||bNota||bNum?`<div class="box">Bônus de desempenho nesta temporada: +${nivelR+bNota+bNum}</div>`:''}`);som(d>0?[440,554,659]:[330,262],.15);
 btn(fim===null?'Próxima temporada ▶':'Ver fim da carreira',fim===null?offers:()=>finish(fim),'d');menus(evolucao)};
-resumo()}
+if(!auto)salva(fim);resumo()}
 function finish(msg=''){auto=false;carreira=false;pausada=null;const pts=P.g+P.as/2+(P.sgt||0)*.6+P.sg+P.t*20+P.cp*120+P.b*80+acoesDef()*.08+somaH('cru')*.15+somaH('pd')*.1|0;// do maior para o menor: cada título pede auge (GER) e conquistas
 const g=P.auge[0],nv=[['O maior de todos',g>=95&&P.b>=5&&P.cp>=1&&P.t>=15,'GER 95, 5 vezes melhor do mundo, uma Copa do Mundo e 15 títulos'],
 ['Lenda do futebol',g>=93&&P.b>=2&&P.t>=10,'GER 93, 2 vezes melhor do mundo e 10 títulos'],
@@ -768,7 +843,8 @@ const g=P.auge[0],nv=[['O maior de todos',g>=95&&P.b>=5&&P.cp>=1&&P.t>=15,'GER 9
 ['Bom jogador',g>=75,'GER 75'],
 ['Jogador profissional',g>=65,'GER 65'],
 ['Herói de várzea',true,'']],iv=nv.findIndex(x=>x[1]),n=nv[iv][0],proximo=iv>0?`<p><small>Para ser <b>${nv[iv-1][0]}</b>: ${nv[iv-1][2]}.</small></p>`:'';
-view(`${card()}<p>${msg}</p><div class="taca">${n}</div>${proximo}<p>Carreira profissional</p>${mini([['Gols',P.g],['Assistências',P.as],['Títulos de clube',P.t],['Copas do Mundo',P.cp],['Melhor do mundo',P.b+'x'],['Auge (GER)',P.auge[0]+' aos '+P.auge[1]],['Pontos',pts]])}<p>Temporadas</p>${table()}`);menus(()=>finish(msg));btn('Nova carreira',intro,'d');btn('Voltar ao lobby',home)}
+apaga();const posHall=entraHall({nome:me.n||'Craque',pos:me.pos,titulo:n,nivel:nv.length-iv,pts,auge:P.auge[0],t:P.t,b:P.b,g:P.g,as:P.as,sim:!!P._simulou});
+view(`${card()}<p>${msg}</p><div class="taca">${n}</div>${posHall===1?'<p><b>🥇 Novo recorde no Hall da fama!</b></p>':posHall?`<p>🏛️ ${posHall}º no Hall da fama</p>`:''}${proximo}<p>Carreira profissional</p>${mini([['Gols',P.g],['Assistências',P.as],['Títulos de clube',P.t],['Copas do Mundo',P.cp],['Melhor do mundo',P.b+'x'],['Auge (GER)',P.auge[0]+' aos '+P.auge[1]],['Pontos',pts]])}<p>Temporadas</p>${table()}`);menus(()=>finish(msg));btn('Nova carreira',intro,'d');btn('Voltar ao lobby',home)}
 </script>
 <style>
 #barra{position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;justify-content:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#111}
@@ -825,6 +901,27 @@ body.com-barra{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!impor
 body.com-barra #ibs-youtube-link{display:none}
 </style>
 <style>#emba:not([hidden]){position:fixed;inset:0;z-index:2147483646;margin:0;padding:0;background:#000}</style>
+<style>
+#car .hall{text-align:left}
+#car .lance{background:#111;color:#fff;border-radius:16px;padding:18px;text-align:center}
+#car .lance h2{color:#ffd000;margin:6px 0}
+#car .mira{position:relative;height:46px;background:#333;border-radius:12px;overflow:hidden;margin-top:14px}
+#car .mira u{position:absolute;top:0;bottom:0;background:#2ecc71}
+#car .mira i{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;background:#fff;border:2px solid #111;animation:vaivem .85s linear infinite alternate}
+@keyframes vaivem{from{left:0}to{left:100%}}
+#surpresa{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#0b0b0b;color:#fff;text-align:center;padding:18px;overflow:auto}
+#surpresa>div{width:100%;max-width:380px;margin:auto}
+#surpresa h2{color:#ffd000}
+#surpresa .misterio{height:170px;display:flex;align-items:center;justify-content:center;filter:brightness(0) invert(.25) blur(9px);transition:filter .5s,transform .5s}
+#surpresa .misterio .esc{width:150px;height:150px;font-size:44px;display:flex;align-items:center;justify-content:center}
+#surpresa .misterio img{width:100%;height:100%;object-fit:contain}
+#surpresa .misterio[data-n="1"]{filter:brightness(.45) blur(9px)}
+#surpresa .misterio[data-n="2"]{filter:blur(5px);transform:scale(1.08)}
+#surpresa .misterio[data-n="3"]{filter:none;transform:scale(1.2)}
+#surpresa button{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:12px;font-weight:900;font-size:16px;background:#ffd000;color:#111}
+#surpresa button[hidden]{display:none}
+#surpresa button.nao{background:#333;color:#fff}
+</style>
 <nav id="barra" hidden><button type="button" onclick="abreHub()">🧭 Minha carreira</button><button type="button" onclick="pedeSimular()">⏩ Simular até o fim</button><button type="button" onclick="pedeSair()">🚪 Sair da carreira</button></nav>
 <a id="ibs-youtube-link" href="https://www.youtube.com/@IbS_editz/shorts" target="_blank" rel="noopener noreferrer" aria-label="Visitar o canal de YouTube @IbS_Editz">
   <svg viewBox="0 0 24 18" aria-hidden="true"><rect x="0" y="0" width="24" height="18" rx="5" fill="white"/><path d="M10 4.5 16 9l-6 4.5z" fill="#ff0033"/></svg>
